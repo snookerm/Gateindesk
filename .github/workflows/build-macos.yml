@@ -110,7 +110,7 @@ jobs:
       matrix:
         job:
           - { os: macos-15-intel, arch: x86_64,  target: x86_64-apple-darwin,  extra: "",                  vcpkg: x64-osx }
-          - { os: macos-14,       arch: aarch64, target: aarch64-apple-darwin, extra: "--screencapturekit", vcpkg: arm64-osx }
+          - { os: macos-15,       arch: aarch64, target: aarch64-apple-darwin, extra: "--screencapturekit", vcpkg: arm64-osx }
     runs-on: ${{ matrix.job.os }}
     timeout-minutes: 150
     permissions:
