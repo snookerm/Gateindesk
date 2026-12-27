@@ -16,7 +16,7 @@ on:
 
 env:
   RUSTDESK_REV: "1.4.6"
-  GD_VERSION: "1.0.7"
+  GD_VERSION: "1.0.8"
   FLUTTER_VERSION: "3.24.5"
   BRIDGE_FLUTTER_VERSION: "3.22.3"
   RUST_VERSION: "1.75"
@@ -202,7 +202,7 @@ jobs:
           F=libs/hbb_common/src/config.rs
           SERVER=$(printf '%s' "$RENDEZVOUS_SERVER" | tr -d '[:space:]')
           PUBKEY=$(printf '%s' "$RS_PUB_KEY" | tr -d '[:space:]')
-          API="https://api.azatmutq.com"
+          API="https://api.gelda.cc"
           sed -i "s|\"rs-ny.rustdesk.com\"|\"${SERVER}\"|g" "$F"
           sed -i "s|\"OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=\"|\"${PUBKEY}\"|g" "$F"
           sed -i 's|RwLock::new("RustDesk".to_owned())|RwLock::new("GateInDesk".to_owned())|' "$F"
@@ -258,19 +258,19 @@ jobs:
 
           sed -i 's|"powered_by_me", "Powered by RustDesk"|"powered_by_me", "Powered by GateInDesk"|' src/lang/en.rs
           sed -i 's|"powered_by_me", "Основано на RustDesk"|"powered_by_me", "Работает на GateInDesk"|' src/lang/ru.rs
-          sed -i 's|https://api.rustdesk.com/version/latest|https://api.azatmutq.com/api/version/latest|' libs/hbb_common/src/lib.rs
+          sed -i 's|https://api.rustdesk.com/version/latest|https://api.gelda.cc/api/version/latest|' libs/hbb_common/src/lib.rs
           sed -i 's|"setup_server_tip", "For faster connection, please set up your own server"|"setup_server_tip", "Open your personal account"|' src/lang/en.rs
           sed -i 's|"setup_server_tip", "Для более быстрого подключения настройте собственный сервер."|"setup_server_tip", "Откройте личный кабинет"|' src/lang/ru.rs
 
           # Dart URL sweep — special routes + docs + catch-all
-          find flutter/lib -name '*.dart' -exec sed -i "s|https://rustdesk.com/privacy.html|https://gateindesk.azatmutq.com/privacy.html|g" {} +
-          find flutter/lib -name '*.dart' -exec sed -i "s|https://rustdesk.com/download|https://download.azatmutq.com/gateindesk/|g" {} +
-          find flutter/lib -name '*.dart' -exec sed -i "s|https://rustdesk.com/pricing|https://gateindesk.azatmutq.com/_admin/#/register|g" {} +
-          find flutter/lib -name '*.dart' -exec sed -i "s|https://rustdesk.com/docs/[^\"')]*|https://gateindesk.azatmutq.com/guide/|g" {} +
-          find flutter/lib -name '*.dart' -exec sed -i "s|rustdesk\.com|gateindesk.azatmutq.com|g" {} +
+          find flutter/lib -name '*.dart' -exec sed -i "s|https://rustdesk.com/privacy.html|https://gateindesk.gelda.cc/privacy.html|g" {} +
+          find flutter/lib -name '*.dart' -exec sed -i "s|https://rustdesk.com/download|https://download.gelda.cc/gateindesk/|g" {} +
+          find flutter/lib -name '*.dart' -exec sed -i "s|https://rustdesk.com/pricing|https://gateindesk.gelda.cc/_admin/#/register|g" {} +
+          find flutter/lib -name '*.dart' -exec sed -i "s|https://rustdesk.com/docs/[^\"')]*|https://gateindesk.gelda.cc/guide/|g" {} +
+          find flutter/lib -name '*.dart' -exec sed -i "s|rustdesk\.com|gateindesk.gelda.cc|g" {} +
           # Lang files: docs URLs + catch-all
-          find src/lang -name '*.rs' -exec sed -i "s|https://rustdesk.com/docs/[^\")]*|https://gateindesk.azatmutq.com/guide/|g" {} +
-          find src/lang -name '*.rs' -exec sed -i "s|rustdesk\.com|gateindesk.azatmutq.com|g" {} +
+          find src/lang -name '*.rs' -exec sed -i "s|https://rustdesk.com/docs/[^\")]*|https://gateindesk.gelda.cc/guide/|g" {} +
+          find src/lang -name '*.rs' -exec sed -i "s|rustdesk\.com|gateindesk.gelda.cc|g" {} +
           # ===== Linux-specific brand points =====
           # APPLICATION_ID — GNOME/KDE system identifier
           sed -i 's|set(APPLICATION_ID "com.carriez.flutter_hbb")|set(APPLICATION_ID "com.gateinweb.gateindesk")|' flutter/linux/CMakeLists.txt
@@ -317,7 +317,7 @@ jobs:
               'override-settings': {
                   'custom-rendezvous-server': '${SERVER}',
                   'relay-server': '${SERVER}:21117',
-                  'api-server': 'https://api.azatmutq.com',
+                  'api-server': 'https://api.gelda.cc',
                   'key': '${KEY}',
                   'hide-server-settings': 'Y',
               },
@@ -386,8 +386,8 @@ jobs:
           Priority: optional
           Architecture: ${{ matrix.job.deb_arch }}
           Depends: libgtk-3-0, libxcb-randr0, libxcb-xfixes0, libxcb-shape0, libxdo3, libxfixes3, libayatana-appindicator3-1, libpam0g, libgstreamer1.0-0, libgstreamer-plugins-base1.0-0, libpulse0, libva-drm2, libva-x11-2
-          Maintainer: GateInWeb <support@azatmutq.com>
-          Homepage: https://gateindesk.azatmutq.com
+          Maintainer: GateInWeb <support@gelda.cc>
+          Homepage: https://gateindesk.gelda.cc
           Description: ${APP_NAME} - secure remote desktop access
            ${APP_NAME} is a self-hosted RustDesk-based remote support
            solution with branded UI and integrated billing.

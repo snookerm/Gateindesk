@@ -25,7 +25,7 @@ def patch_about_dialog():
 
     website_anchor = """InkWell(
                   onTap: () {
-                    launchUrlString('https://relay.azatmutq.com');
+                    launchUrlString('https://relay.gelda.cc');
                   },
                   child: Text(
                     translate('Website'),"""
@@ -36,7 +36,7 @@ def patch_about_dialog():
 
     account_link = """InkWell(
                   onTap: () {
-                    launchUrlString('https://relay.azatmutq.com/_admin');
+                    launchUrlString('https://relay.gelda.cc/_admin');
                   },
                   child: Text(
                     'Личный кабинет',
@@ -140,7 +140,7 @@ def patch_remove_update_guard_buildhelpcards():
     src = src.replace(old_guard, new_guard, 1)
     src = src.replace(
         "final Uri url = Uri.parse('https://rustdesk.com/download');",
-        "final Uri url = Uri.parse('https://download.azatmutq.com/gateindesk/');",
+        "final Uri url = Uri.parse('https://download.gelda.cc/gateindesk/');",
     )
     src = src.replace(
         "'https://github.com/rustdesk/rustdesk/releases/tag/${bind.mainGetNewVersion()}'",
@@ -318,7 +318,7 @@ def patch_login_register_button():
             const SizedBox(height: 8.0),
             TextButton(
               onPressed: () {
-                launchUrl(Uri.parse('https://relay.azatmutq.com/_admin/#/register'),
+                launchUrl(Uri.parse('https://relay.gelda.cc/_admin/#/register'),
                     mode: LaunchMode.externalApplication);
               },
               child: Text('Регистрация', style: TextStyle(fontSize: 14)),
@@ -437,7 +437,7 @@ void showGateInDeskSupportDialog(BuildContext context) {
           }
         }
         final resp = await gd_http.post(
-          Uri.parse('https://api.azatmutq.com/api/support'),
+          Uri.parse('https://api.gelda.cc/api/support'),
           headers: {'Content-Type': 'application/json'},
           body: jsonEncode(body),
         );
@@ -509,7 +509,7 @@ void showGateInDeskSupportDialog(BuildContext context) {
             child: TextButton.icon(
               style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: Size.zero, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
               onPressed: () => launchUrl(
-                Uri.parse('https://gateindesk.azatmutq.com'),
+                Uri.parse('https://gateindesk.gelda.cc'),
                 mode: LaunchMode.externalApplication,
               ),
               icon: const Icon(Icons.open_in_new, size: 14),
@@ -610,7 +610,7 @@ def patch_support_link_in_about():
 
     anchor = """InkWell(
                   onTap: () {
-                    launchUrlString('https://gateindesk.azatmutq.com');
+                    launchUrlString('https://gateindesk.gelda.cc');
                   },
                   child: Text(
                     translate('Website'),"""
@@ -865,13 +865,13 @@ def patch_mobile_about_link():
     """
     f = Path("flutter/lib/mobile/pages/settings_page.dart")
     src = f.read_text(encoding="utf-8")
-    if "Text('gateindesk.azatmutq.com'," in src and "Text('rustdesk.com'," not in src:
+    if "Text('gateindesk.gelda.cc'," in src and "Text('rustdesk.com'," not in src:
         print("mobile about link: skip (already patched)")
         return
     if "Text('rustdesk.com'," not in src:
         print("mobile about link: skip (anchor not found)")
         return
-    src = src.replace("Text('rustdesk.com',", "Text('gateindesk.azatmutq.com',")
+    src = src.replace("Text('rustdesk.com',", "Text('gateindesk.gelda.cc',")
     f.write_text(src, encoding="utf-8")
     print("mobile about link: 'rustdesk.com' text literal replaced")
 

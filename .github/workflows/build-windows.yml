@@ -25,7 +25,7 @@ env:
   # When workflow_dispatch input skip_version_bump=true, this is IGNORED at the
   # Set version step (binary stays on RUSTDESK_REV) and the /api/version/latest
   # endpoint is NOT updated — useful for infra-only rebuilds.
-  GD_VERSION: "1.0.7"
+  GD_VERSION: "1.0.8"
   FLUTTER_VERSION: "3.24.5"
   BRIDGE_FLUTTER_VERSION: "3.22.3"
   RUST_VERSION: "1.75"
@@ -234,23 +234,23 @@ jobs:
           sed -i 's|"powered_by_me", "Powered by RustDesk"|"powered_by_me", "Powered by GateInDesk"|' src/lang/en.rs
           sed -i 's|"powered_by_me", "Основано на RustDesk"|"powered_by_me", "Работает на GateInDesk"|' src/lang/ru.rs
 
-          sed -i 's|https://api.rustdesk.com/version/latest|https://api.azatmutq.com/api/version/latest|' libs/hbb_common/src/lib.rs
+          sed -i 's|https://api.rustdesk.com/version/latest|https://api.gelda.cc/api/version/latest|' libs/hbb_common/src/lib.rs
 
           sed -i 's|"setup_server_tip", "For faster connection, please set up your own server"|"setup_server_tip", "Open your personal account"|' src/lang/en.rs
           sed -i 's|"setup_server_tip", "Для более быстрого подключения настройте собственный сервер."|"setup_server_tip", "Откройте личный кабинет"|' src/lang/ru.rs
 
           find flutter/lib -name '*.dart' -exec sed -i \
-            "s|https://rustdesk.com/privacy.html|https://gateindesk.azatmutq.com/privacy.html|g" {} +
+            "s|https://rustdesk.com/privacy.html|https://gateindesk.gelda.cc/privacy.html|g" {} +
           find flutter/lib -name '*.dart' -exec sed -i \
-            "s|https://rustdesk.com/download|https://download.azatmutq.com/gateindesk/|g" {} +
+            "s|https://rustdesk.com/download|https://download.gelda.cc/gateindesk/|g" {} +
           find flutter/lib -name '*.dart' -exec sed -i \
-            "s|https://rustdesk.com/pricing|https://gateindesk.azatmutq.com/_admin/#/register|g" {} +
+            "s|https://rustdesk.com/pricing|https://gateindesk.gelda.cc/_admin/#/register|g" {} +
           find flutter/lib -name '*.dart' -exec sed -i \
-            "s|'https://rustdesk.com'|'https://gateindesk.azatmutq.com'|g" {} +
+            "s|'https://rustdesk.com'|'https://gateindesk.gelda.cc'|g" {} +
           find flutter/lib -name '*.dart' -exec sed -i \
-            "s|'https://rustdesk.com/'|'https://gateindesk.azatmutq.com/'|g" {} +
+            "s|'https://rustdesk.com/'|'https://gateindesk.gelda.cc/'|g" {} +
           find flutter/lib -name '*.dart' -exec sed -i \
-            's|"https://rustdesk.com"|"https://gateindesk.azatmutq.com"|g' {} +
+            's|"https://rustdesk.com"|"https://gateindesk.gelda.cc"|g' {} +
 
           LEFT=$(grep -rE "rustdesk\.com[^/]" flutter/lib --include='*.dart' \
             | grep -v "/docs/" | grep -v "^\s*//" | wc -l)
@@ -360,7 +360,7 @@ jobs:
               'override-settings': {
                   'custom-rendezvous-server': '${SERVER}',
                   'relay-server': '${SERVER}:21117',
-                  'api-server': 'https://api.azatmutq.com',
+                  'api-server': 'https://api.gelda.cc',
                   'key': '${KEY}',
                   'hide-server-settings': 'Y',
               },
@@ -534,10 +534,10 @@ jobs:
 
           ssh -i ~/.ssh/deploy_key -p $VPS_PORT $VPS_HOST "sudo cp $INSTALLER_DIR/*.msi $REMOTE_LATEST/${APP_NAME}-${GD_VERSION}-x86_64.msi"
 
-          DEPLOYED=$(curl -s -X POST https://api.azatmutq.com/api/version/latest -H 'Content-Type: application/json' -d '{}')
+          DEPLOYED=$(curl -s -X POST https://api.gelda.cc/api/version/latest -H 'Content-Type: application/json' -d '{}')
           echo "deployed: $DEPLOYED"
           echo "$DEPLOYED" | grep -q "${GD_VERSION}" || { echo "::error::version not reflected"; exit 1; }
-          echo "deploy OK: v${GD_VERSION} MSI + Portable QS live on download.azatmutq.com/gateindesk/"
+          echo "deploy OK: v${GD_VERSION} MSI + Portable QS live on download.gelda.cc/gateindesk/"
 
       - name: Deploy MSI + Portable to VPS (skip version bump)
         if: ${{ env.VPS_KEY != '' && inputs.skip_version_bump == true }}

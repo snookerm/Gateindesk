@@ -12,7 +12,7 @@ on:
 
 env:
   RUSTDESK_REV: "1.4.6"
-  GD_VERSION: "1.0.7"
+  GD_VERSION: "1.0.8"
   FLUTTER_VERSION: "3.24.5"
   BRIDGE_FLUTTER_VERSION: "3.22.3"
   RUST_VERSION: "1.75"
@@ -202,16 +202,16 @@ jobs:
 
           sed -i 's|"powered_by_me", "Powered by RustDesk"|"powered_by_me", "Powered by GateInDesk"|' src/lang/en.rs
           sed -i 's|"powered_by_me", "Основано на RustDesk"|"powered_by_me", "Работает на GateInDesk"|' src/lang/ru.rs
-          sed -i 's|https://api.rustdesk.com/version/latest|https://api.azatmutq.com/api/version/latest|' libs/hbb_common/src/lib.rs
+          sed -i 's|https://api.rustdesk.com/version/latest|https://api.gelda.cc/api/version/latest|' libs/hbb_common/src/lib.rs
           sed -i 's|"setup_server_tip", "For faster connection, please set up your own server"|"setup_server_tip", "Open your personal account"|' src/lang/en.rs
           sed -i 's|"setup_server_tip", "Для более быстрого подключения настройте собственный сервер."|"setup_server_tip", "Откройте личный кабинет"|' src/lang/ru.rs
 
-          find flutter/lib -name '*.dart' -exec sed -i "s|https://rustdesk.com/privacy.html|https://gateindesk.azatmutq.com/privacy.html|g" {} +
-          find flutter/lib -name '*.dart' -exec sed -i "s|https://rustdesk.com/download|https://download.azatmutq.com/gateindesk/|g" {} +
-          find flutter/lib -name '*.dart' -exec sed -i "s|https://rustdesk.com/pricing|https://gateindesk.azatmutq.com/_admin/#/register|g" {} +
-          find flutter/lib -name '*.dart' -exec sed -i "s|'https://rustdesk.com'|'https://gateindesk.azatmutq.com'|g" {} +
-          find flutter/lib -name '*.dart' -exec sed -i "s|'https://rustdesk.com/'|'https://gateindesk.azatmutq.com/'|g" {} +
-          find flutter/lib -name '*.dart' -exec sed -i 's|"https://rustdesk.com"|"https://gateindesk.azatmutq.com"|g' {} +
+          find flutter/lib -name '*.dart' -exec sed -i "s|https://rustdesk.com/privacy.html|https://gateindesk.gelda.cc/privacy.html|g" {} +
+          find flutter/lib -name '*.dart' -exec sed -i "s|https://rustdesk.com/download|https://download.gelda.cc/gateindesk/|g" {} +
+          find flutter/lib -name '*.dart' -exec sed -i "s|https://rustdesk.com/pricing|https://gateindesk.gelda.cc/_admin/#/register|g" {} +
+          find flutter/lib -name '*.dart' -exec sed -i "s|'https://rustdesk.com'|'https://gateindesk.gelda.cc'|g" {} +
+          find flutter/lib -name '*.dart' -exec sed -i "s|'https://rustdesk.com/'|'https://gateindesk.gelda.cc/'|g" {} +
+          find flutter/lib -name '*.dart' -exec sed -i 's|"https://rustdesk.com"|"https://gateindesk.gelda.cc"|g' {} +
 
           sed -i 's|Purslane Ltd|GateInWeb|g' flutter/lib/desktop/pages/desktop_setting_page.dart
           sed -i 's|"Slogan_tip", "Made with heart in this chaotic world!"|"Slogan_tip", "Безопасный удалённый доступ"|' src/lang/en.rs
@@ -313,7 +313,7 @@ jobs:
               'override-settings': {
                   'custom-rendezvous-server': '${SERVER}',
                   'relay-server': '${SERVER}:21117',
-                  'api-server': 'https://api.azatmutq.com',
+                  'api-server': 'https://api.gelda.cc',
                   'key': '${KEY}',
                   'hide-server-settings': 'Y',
               },
@@ -453,4 +453,4 @@ jobs:
           ssh -i ~/.ssh/deploy_key -p $VPS_PORT $VPS_HOST \
             "sudo chown www-data:www-data $INSTALLER_DIR/*.msi $PORTABLE_DIR/*.exe && \
              sudo chmod 644 $INSTALLER_DIR/*.msi $PORTABLE_DIR/*.exe"
-          echo "deploy OK: ARM64 MSI + Portable QS at download.azatmutq.com/gateindesk/v${GD_VERSION}/"
+          echo "deploy OK: ARM64 MSI + Portable QS at download.gelda.cc/gateindesk/v${GD_VERSION}/"
